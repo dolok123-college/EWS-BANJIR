@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Simulasi Early Warning System banjir dan selokan perumahan berbasis IoT.">
+  <title>EWS Banjir | Dashboard Simulasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="EWS Banjir">
+        <span class="brand-icon">≈</span>
+        <span><b>RIVER<span>GUARD</span></b><small>COMMUNITY IoT SYSTEM</small></span>
+      </a>
+      <div class="side-label">MENU UTAMA</div>
+      <a class="nav-link active" href="#dashboard"><span>▦</span> Dashboard</a>
+      <a class="nav-link" href="#monitoring"><span>⌁</span> Monitoring Air</a>
+      <a class="nav-link" href="#notifications"><span>♧</span> Notifikasi</a>
+      <a class="nav-link" href="#devices"><span>⌘</span> Perangkat</a>
+      <div class="sidebar-bottom">
+        <div class="demo-tag"><span class="pulse-dot"></span> MODE DEMONSTRASI</div>
+        <p>Data yang ditampilkan merupakan simulasi, bukan pembacaan sensor fisik.</p>
+        <div class="side-footer">EWS BANJIR · v1.0.0</div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">PUSAT KENDALI LINGKUNGAN</div>
+          <h1>Early Warning System <span>Banjir</span></h1>
+          <p class="subtitle">Pemantauan ketinggian air selokan perumahan secara simulatif.</p>
+        </div>
+        <div class="topbar-right">
+          <div class="datetime"><strong id="clock">--:--:--</strong><span id="date">Memuat tanggal...</span></div>
+          <div class="connection"><span class="connection-dot"></span><span>SIMULATOR ONLINE</span></div>
+        </div>
+      </header>
+
+      <section class="alert-banner level-3" id="alertBanner" aria-live="polite">
+        <div class="alert-symbol" id="alertSymbol">✓</div>
+        <div class="alert-copy"><strong id="alertTitle">SIAGA 3 — KONDISI NORMAL</strong><span id="alertMessage">Ketinggian air dalam batas aman. Tetap pantau perubahan kondisi.</span></div>
+        <span class="alert-time" id="alertTime">PEMANTAUAN AKTIF</span>
+      </section>
+
+      <section class="metrics-grid">
+        <article class="metric-card water-metric">
+          <div class="metric-top"><span>KETINGGIAN AIR</span><span class="metric-icon blue">≈</span></div>
+          <div class="metric-value"><strong id="waterValue">18.0</strong><span>cm</span></div>
+          <div class="metric-foot"><span class="trend-indicator" id="trend">● Stabil</span><span>Update: <b id="lastUpdate">--:--:--</b></span></div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-top"><span>STATUS SIAGA</span><span class="metric-icon green">⌁</span></div>
+          <div class="status-value"><span class="status-dot green-bg" id="statusDot"></span><strong id="statusValue">SIAGA 3</strong></div>
+          <div class="metric-foot"><span id="statusDescription">Normal / aman</span><span class="status-chip green-chip" id="statusChip">AMAN</span></div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-top"><span>KONEKSI SENSOR</span><span class="metric-icon purple">⌁</span></div>
+          <div class="status-value"><span class="status-dot green-bg"></span><strong>Terhubung</strong></div>
+          <div class="metric-foot"><span>JSN-SR04T · ESP32</span><span class="status-chip green-chip">AKTIF</span></div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-top"><span>MODE SIMULASI</span><span class="metric-icon orange">◷</span></div>
+          <div class="status-value"><strong id="modeValue">Otomatis</strong></div>
+          <div class="metric-foot"><span id="runState">Berjalan</span><span class="status-chip blue-chip" id="runChip">LIVE DEMO</span></div>
+        </article>
+      </section>
+
+      <section class="content-grid" id="monitoring">
+        <article class="panel water-panel">
+          <div class="panel-heading"><div><div class="eyebrow">VISUALISASI SENSOR</div><h2>Kondisi Selokan</h2></div><span class="live-label"><i></i> LIVE SIMULATION</span></div>
+          <div class="water-visual-wrap">
+            <div class="water-visual">
+              <div class="bridge"><span class="bridge-post"></span><span class="bridge-deck"></span><span class="sensor-unit">JSN<br>SR04T</span><span class="sensor-wave">)))</span></div>
+              <div class="canal">
+                <div class="canal-wall left-wall"></div><div class="canal-wall right-wall"></div>
+                <div class="water-fill" id="waterFill"><div class="water-wave"></div><div class="water-wave wave-two"></div></div>
+                <div class="water-scale"><span>100</span><span>75</span><span>50</span><span>25</span><span>0 cm</span></div>
+              </div>
+              <div class="water-caption"><span>ILUSTRASI SELokan PERUMAHAN</span><b id="visualLevel">18 cm</b></div>
+            </div>
+            <div class="level-legend">
+              <div><i class="legend-green"></i><span><b>0–29 cm</b><small>Siaga 3 · Normal</small></span></div>
+              <div><i class="legend-yellow"></i><span><b>30–49 cm</b><small>Siaga 3 · Meningkat</small></span></div>
+              <div><i class="legend-orange"></i><span><b>50–79 cm</b><small>Siaga 2 · Waspada</small></span></div>
+              <div><i class="legend-red"></i><span><b>≥ 80 cm</b><small>Siaga 1 · Bahaya</small></span></div>
+            </div>
+          </div>
+          <div class="simulation-controls">
+            <div class="control-heading"><b>Kontrol Simulasi</b><span id="simulationStatus">● Simulasi berjalan</span></div>
+            <div class="button-row">
+              <button class="btn btn-primary" id="startBtn">▶ Mulai</button>
+              <button class="btn btn-light" id="pauseBtn">Ⅱ Pause</button>
+              <button class="btn btn-light" id="resetBtn">↺ Reset</button>
+            </div>
+            <div class="mode-row"><label for="modeSelect">Mode sensor</label><select id="modeSelect"><option value="auto">Otomatis (naik/turun)</option><option value="manual">Manual (slider)</option></select></div>
+            <div class="manual-control" id="manualControl"><label for="manualSlider">Atur ketinggian air <b id="sliderValue">18 cm</b></label><input id="manualSlider" type="range" min="0" max="100" value="18"><div class="range-labels"><span>0 cm</span><span>100 cm</span></div></div>
+          </div>
+        </article>
+
+        <article class="panel chart-panel">
+          <div class="panel-heading"><div><div class="eyebrow">DATA SENSOR</div><h2>Grafik Ketinggian Air</h2></div><span class="chart-unit">cm</span></div>
+          <div class="chart-summary"><strong id="chartCurrent">18.0 cm</strong><span>Nilai terkini</span></div>
+          <div class="chart-wrap"><canvas id="waterChart" aria-label="Grafik perubahan ketinggian air"></canvas></div>
+          <div class="chart-legend"><span><i></i>Ketinggian air</span><span><i></i>Ambang siaga 2</span><span><i></i>Ambang siaga 1</span></div>
+          <div class="threshold-box">
+            <div><span class="threshold-line yellow-line"></span><span>Siaga 2</span><b id="chartThreshold2">50 cm</b></div>
+            <div><span class="threshold-line red-line"></span><span>Siaga 1</span><b id="chartThreshold1">80 cm</b></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="lower-grid">
+        <article class="panel history-panel">
+          <div class="panel-heading"><div><div class="eyebrow">LOG PEMANTAUAN</div><h2>Riwayat Ketinggian Air</h2></div><button class="text-button" id="clearHistoryBtn">Hapus riwayat</button></div>
+          <div class="table-scroll"><table><thead><tr><th>WAKTU</th><th>KETINGGIAN</th><th>STATUS</th><th>KETERANGAN</th></tr></thead><tbody id="historyBody"><tr><td colspan="4" class="empty-row">Menunggu data simulasi...</td></tr></tbody></table></div>
+        </article>
+        <article class="panel settings-panel">
+          <div class="panel-heading"><div><div class="eyebrow">KONFIGURASI</div><h2>Ambang Batas Siaga</h2></div><span class="settings-icon">⚙</span></div>
+          <p class="panel-description">Sesuaikan batas ketinggian air untuk setiap level peringatan.</p>
+          <form id="thresholdForm">
+            <label class="threshold-input"><span><i class="legend-yellow"></i> Batas Siaga 2</span><div><input type="number" id="threshold2" min="1" max="99" value="50"><small>cm</small></div></label>
+            <label class="threshold-input"><span><i class="legend-red"></i> Batas Siaga 1</span><div><input type="number" id="threshold1" min="2" max="100" value="80"><small>cm</small></div></label>
+            <button class="btn btn-primary apply-btn" type="submit">Terapkan Pengaturan</button>
+            <p class="form-feedback" id="settingsFeedback" aria-live="polite">Nilai awal: Siaga 2 = 50 cm, Siaga 1 = 80 cm.</p>
+          </form>
+        </article>
+      </section>
+
+      <section class="panel notifications-panel" id="notifications">
+        <div class="panel-heading"><div><div class="eyebrow">PUSAT INFORMASI</div><h2>Notifikasi & Peringatan</h2></div><span class="notification-count" id="notificationCount">0 NOTIFIKASI</span></div>
+        <div class="notification-layout">
+          <div class="notification-feed" id="notificationFeed"><div class="empty-notification">Belum ada notifikasi. Sistem akan mencatat perubahan level siaga.</div></div>
+          <div class="message-simulations">
+            <div class="message-card telegram"><div class="message-app"><span>➤</span> TELEGRAM <small>SIMULASI</small></div><p id="telegramMessage">Pesan peringatan akan muncul di sini ketika level siaga berubah.</p><span class="message-destination">Grup Warga Perumahan</span></div>
+            <div class="message-card whatsapp"><div class="message-app"><span>◉</span> WHATSAPP <small>SIMULASI</small></div><p id="whatsappMessage">Pesan informasi kondisi air akan ditampilkan sebagai simulasi.</p><span class="message-destination">Broadcast Warga</span></div>
+            <button class="sound-toggle" id="soundBtn"><span>♫</span> Suara alarm: <b id="soundState">Nonaktif</b></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel devices-panel" id="devices">
+        <div class="panel-heading"><div><div class="eyebrow">ARSITEKTUR PERANGKAT</div><h2>Infrastruktur Sistem</h2></div><span class="cost-estimate">ESTIMASI / NODE <b>Rp750.000–Rp1.500.000</b></span></div>
+        <div class="device-grid">
+          <div class="device-item"><div class="device-icon">⌁</div><b>JSN-SR04T</b><span>Sensor ultrasonik waterproof</span><small>Pengukur jarak permukaan air</small></div>
+          <div class="device-item"><div class="device-icon">▣</div><b>ESP32</b><span>Node controller</span><small>Pemrosesan data sensor</small></div>
+          <div class="device-item"><div class="device-icon">☀</div><b>Solar Panel 10W</b><span>Catu daya mandiri</span><small>Panel dan baterai pendukung</small></div>
+          <div class="device-item"><div class="device-icon">⌁</div><b>LoRa / 4G</b><span>Modul komunikasi</span><small>Pengiriman data jarak jauh</small></div>
+          <div class="device-item"><div class="device-icon">◖</div><b>Sirine 12V</b><span>Alarm peringatan</span><small>Peringatan lokal saat bahaya</small></div>
+        </div>
+      </section>
+      <footer>© 2026 RIVERGUARD · SIMULASI EARLY WARNING SYSTEM BANJIR <span>Hanya untuk demonstrasi — bukan perangkat keselamatan operasional.</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
